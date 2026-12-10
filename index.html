@@ -253,7 +253,7 @@ document.addEventListener("submit",async e=>{
     summary:gifts.map(g=>`${g.name}: ${fmt(g.amount)}`).join("; ")+` | Total: ${fmt(tot)}`,"bot-field":$("#bf").value});
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";$("#err").textContent="";
   try{
-    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()});
+    const r=await fetch(location.pathname||"/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()});
     if(!r.ok)throw new Error(r.status);
     done(n,m);
   }catch(_){failed(n,how);}
