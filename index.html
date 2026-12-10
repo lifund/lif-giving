@@ -38,6 +38,12 @@ button,input{font:inherit}
 .way span{font-size:14px;color:#dcebec;line-height:1.45;display:block}
 @media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.topbar{background:#fff;border-bottom:1px solid #e3ecec}
+.topbar .wrap{display:flex;align-items:center;min-height:68px}
+.topbar svg{height:48px;width:auto;display:block}
+</style>
+<div class="topbar"><div class="wrap"><a href="https://www.livelihoodimpactfund.org" aria-label="Livelihood Impact Fund home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="88 251 1745 578" role="img" aria-label="Livelihood Impact Fund"><g><path fill="#278288" d="M123.5,252.5h-33.9v422.4c0,84.3,68.4,152.7,152.7,152.7v-456.3c0-65.6-53.2-118.7-118.7-118.7Z"/><path fill="#278288" d="M299.1,671.8v155.9h152.7v-259.1h-49.4c-57,0-103.3,46.2-103.3,103.3Z"/><path fill="#cb8b2a" d="M299.1,446.8v78.9h67.9c46.8,0,84.8-38,84.8-84.8v-78.9h-67.9c-46.8,0-84.8,38-84.8,84.8Z"/><path fill="#278288" d="M299.1,252.6h0c0,28.1,22.8,50.9,50.9,50.9h240.4v473.3h-41.1c-28.1,0-50.9,22.8-50.9,50.9h142.9V252.6h-342.2Z"/></g><g><path fill="#278288" d="M781.2,387.6h61.3v25.9h-89.9v-140h28.6v114.1Z"/><path fill="#278288" d="M897.5,257.6c3.6,3.4,5.4,7.6,5.4,12.7s-1.8,9.1-5.4,12.5c-3.6,3.4-8,5.1-13,5.1s-9.4-1.7-12.9-5.1c-3.5-3.4-5.3-7.6-5.3-12.5s1.8-9.3,5.3-12.7c3.5-3.4,7.8-5.1,12.9-5.1s9.4,1.7,13,5.1ZM898.9,413.5h-28.6v-105h28.6v105Z"/><path fill="#278288" d="M1037.6,308.5l-52,107.5h-9.5l-52-107.5h30.1l26.5,59.6,26.5-59.6h30.3Z"/><path fill="#278288" d="M1155.1,370.7h-73.8c1.8,6.6,5.3,11.8,10.5,15.4,5.2,3.6,11.6,5.4,19.2,5.4s20.1-3.5,29.3-10.6l11.9,19.5c-12.4,10.5-26.4,15.7-42,15.7s-30.3-5.3-41.1-15.8c-10.9-10.5-16.3-23.6-16.3-39.1s5.3-28.4,15.8-39c10.5-10.6,23.6-15.9,39.1-15.9s26.4,4.7,35.6,14c9.2,9.3,13.8,20.9,13.8,34.8s-.6,10.3-1.9,15.7ZM1090.6,335c-4.5,3.8-7.6,9-9.3,15.5h47.9c-.1-6.5-2.4-11.7-6.8-15.5-4.4-3.8-9.7-5.7-15.9-5.7s-11.4,1.9-15.9,5.7Z"/><path fill="#278288" d="M1216.4,413.5h-28.6v-159.1h28.6v159.1Z"/><path fill="#278288" d="M1280.6,257.6c3.6,3.4,5.4,7.6,5.4,12.7s-1.8,9.1-5.4,12.5c-3.6,3.4-8,5.1-13,5.1s-9.4-1.7-12.9-5.1c-3.5-3.4-5.3-7.6-5.3-12.5s1.8-9.3,5.3-12.7c3.5-3.4,7.8-5.1,12.9-5.1s9.4,1.7,13,5.1ZM1281.9,413.5h-28.6v-105h28.6v105Z"/><path fill="#278288" d="M1404.7,317.7c7.1,7.7,10.6,17.9,10.6,30.6v65.1h-28.4v-61.1c0-6.1-1.8-11-5.4-14.7-3.6-3.7-8.3-5.6-14.1-5.6s-10.6,1.9-14.3,5.6c-3.7,3.7-5.6,8.7-5.6,14.7v61.1h-28.6v-159.1h28.6v63c7.5-7.5,17.1-11.2,28.8-11.2s21.4,3.9,28.4,11.6Z"/><path fill="#278288" d="M1541.6,322c11,10.5,16.5,23.5,16.5,38.9s-5.5,28.4-16.5,39c-11,10.6-24.4,15.9-40.1,15.9s-28.9-5.3-39.8-15.8c-10.8-10.5-16.2-23.6-16.2-39.1s5.4-28.4,16.3-38.9c10.9-10.5,24.2-15.8,39.9-15.8s28.8,5.3,39.9,15.8ZM1482.2,340.4c-5.1,5.4-7.6,12.3-7.6,20.7s2.5,15.2,7.6,20.5c5.1,5.3,11.6,8,19.5,8s14.2-2.7,19.4-8.1c5.2-5.4,7.7-12.2,7.7-20.4s-2.6-15.1-7.7-20.6c-5.2-5.5-11.6-8.3-19.4-8.3s-14.4,2.7-19.5,8.2Z"/><path fill="#278288" d="M1679,322c11,10.5,16.5,23.5,16.5,38.9s-5.5,28.4-16.5,39c-11,10.6-24.4,15.9-40.1,15.9s-28.9-5.3-39.8-15.8c-10.8-10.5-16.2-23.6-16.2-39.1s5.4-28.4,16.3-38.9c10.9-10.5,24.2-15.8,39.9-15.8s28.8,5.3,39.9,15.8ZM1619.6,340.4c-5.1,5.4-7.6,12.3-7.6,20.7s2.5,15.2,7.6,20.5c5.1,5.3,11.6,8,19.5,8s14.2-2.7,19.4-8.1c5.2-5.4,7.7-12.2,7.7-20.4s-2.6-15.1-7.7-20.6c-5.2-5.5-11.6-8.3-19.4-8.3s-14.4,2.7-19.5,8.2Z"/><path fill="#278288" d="M1831.3,254.4v159.1h-26.3v-13.1c-7.6,10.5-18.9,15.7-33.7,15.7s-27-5.2-36.6-15.6c-9.5-10.4-14.3-23.5-14.3-39.3s4.8-28.9,14.3-39.3c9.5-10.4,21.7-15.6,36.6-15.6s23.9,4.2,31.4,12.5v-64.3h28.6ZM1795.2,382.6c5.2-4.9,7.8-12.1,7.8-21.5s-2.6-16.5-7.8-21.5c-5.2-5-11.5-7.5-18.7-7.5s-14.1,2.7-19.3,8c-5.2,5.3-7.9,12.3-7.9,20.9s2.6,15.8,7.7,21.1c5.2,5.3,11.6,8,19.4,8s13.4-2.4,18.7-7.3Z"/><path fill="#cb8b2a" d="M781.2,619.4h-28.6v-140h28.6v140Z"/><path fill="#cb8b2a" d="M969.9,523.6c7.1,7.7,10.6,17.9,10.6,30.6v65.1h-28.6v-61.1c0-6.2-1.7-11.2-5.1-14.8-3.4-3.7-7.9-5.5-13.6-5.5s-10.3,1.8-13.9,5.5c-3.6,3.7-5.4,8.4-5.4,14.2v61.7h-28.6v-61.1c0-6.2-1.7-11.2-5.1-14.8-3.4-3.7-7.9-5.5-13.6-5.5s-10.5,1.8-14,5.5c-3.5,3.7-5.3,8.6-5.3,14.8v61.1h-28.6v-105h26.3v9.3c7.5-7.8,17.4-11.7,29.7-11.7s24.5,5,31.2,15.1c8.6-10,20.3-15.1,35-15.1s22,3.9,29.1,11.6Z"/><path fill="#cb8b2a" d="M1113,527.6c9.5,10.3,14.3,23.4,14.3,39.2s-4.8,29-14.3,39.4c-9.5,10.5-21.7,15.7-36.6,15.7s-23.6-4.2-31.4-12.7v48.3h-28.6v-143.1h26.3v13.1c7.5-10.3,18.7-15.5,33.7-15.5s27,5.2,36.6,15.5ZM1090.4,587.9c5.2-5.3,7.8-12.3,7.8-20.9s-2.6-15.8-7.7-21.1c-5.2-5.3-11.6-8-19.4-8s-13.4,2.4-18.7,7.3c-5.2,4.9-7.8,12-7.8,21.5s2.6,16.5,7.7,21.5c5.2,5,11.4,7.5,18.8,7.5s14.1-2.7,19.3-8Z"/><path fill="#cb8b2a" d="M1234.1,523.6c8.1,7.7,12.2,18.8,12.2,33.4v62.3h-26.3v-10.2c-8.1,8.5-18.7,12.7-32,12.7s-20-2.9-26.5-8.8c-6.5-5.9-9.8-13.4-9.8-22.6s3.6-16.9,10.7-22.4c7.1-5.4,16.8-8.2,28.9-8.2h26.3v-4.7c0-5.8-1.7-10.3-5-13.6-3.3-3.2-8.2-4.9-14.5-4.9-9.3,0-18.6,4.8-27.8,14.4l-14.8-17.6c12.2-14.4,27.4-21.6,45.8-21.6s24.6,3.9,32.8,11.6ZM1211.3,595.1c4.2-3.9,6.4-8.9,6.4-14.9v-1.3h-22.5c-9.8,0-14.6,3.5-14.6,10.6s1.4,6.3,4.1,8.4c2.8,2.1,6.4,3.1,10.9,3.1s11.5-1.9,15.7-5.8Z"/><path fill="#cb8b2a" d="M1359.8,519c7.8,4.6,13.9,10.9,18.5,19l-19.9,15.5c-6.8-10.2-15.2-15.3-25.2-15.3s-14.7,2.7-19.8,8.2c-5.2,5.4-7.7,12.3-7.7,20.5s2.6,15.2,7.7,20.7c5.2,5.4,11.8,8.2,19.8,8.2s18.2-5,25.2-15.1l19.9,15.3c-4.5,8.1-10.7,14.4-18.6,19.1-7.8,4.7-16.9,7-27,7-15.7,0-29-5.3-39.9-15.9-10.9-10.6-16.3-23.7-16.3-39.2s5.4-28.4,16.3-38.9c10.9-10.5,24.2-15.8,39.9-15.8s19.4,2.3,27.1,6.9Z"/><path fill="#cb8b2a" d="M1475.4,595.4v24c-6.8,1.7-13.4,2.5-19.7,2.5-13.3,0-23.6-3.3-31-9.9-7.3-6.6-11-16.4-11-29.6v-43.9h-16.5v-24.2h16.5v-26.5h28.6v26.5h29.7v24.2h-29.7v41.4c0,5.9,1.6,10.1,4.7,12.6,3.1,2.5,8.1,3.7,14.8,3.7s6.2-.3,13.6-.9Z"/><path fill="#278288" d="M843.9,705.5h-67.4v41.8h55.6v20.4h-55.6v57.7h-22.5v-140h89.9v20.1Z"/><path fill="#278288" d="M959.3,781.6c0,13.9-4.3,25-12.8,33.4-8.6,8.4-19.3,12.6-32.3,12.6s-24-4.2-32.7-12.6c-8.6-8.4-12.9-19.5-12.9-33.4v-60.4h22.1v62.1c0,7.2,2.2,13,6.7,17.3,4.5,4.3,10.1,6.5,16.9,6.5s11.9-2.2,16.3-6.5c4.4-4.3,6.6-10.1,6.6-17.3v-62.1h22.3v60.4Z"/><path fill="#278288" d="M1079.6,730.2c6.9,7.6,10.4,17.6,10.4,30v65.1h-22.3v-62.1c0-7.2-2.1-13-6.3-17.5-4.2-4.5-9.6-6.7-16.4-6.7s-12.6,2.3-17.1,6.8c-4.5,4.5-6.7,10.3-6.7,17.4v62.1h-22.3v-104.1h20.8v10.4c7.8-8.5,18.2-12.7,31.2-12.7s21.7,3.8,28.6,11.3Z"/><path fill="#278288" d="M1231,666.2v159.1h-20.8v-14.8c-8.1,11.5-20.2,17.2-36.5,17.2s-26.9-5.2-36.5-15.5c-9.6-10.3-14.4-23.3-14.4-38.8s4.8-28.5,14.4-38.9c9.6-10.4,21.8-15.6,36.5-15.6s26.6,5,34.8,15.1v-67.7h22.5ZM1199.8,798.7c6.2-5.7,9.2-14.2,9.2-25.3s-3.1-19.5-9.3-25.3c-6.2-5.9-13.6-8.8-22.1-8.8s-16.8,3.2-22.9,9.5c-6.1,6.4-9.1,14.5-9.1,24.4s3,18.2,9.1,24.6c6.1,6.4,13.7,9.5,22.9,9.5s16-2.9,22.2-8.6Z"/></g></svg></a></div></div>
 <header class="hero"><div class="wrap">
 <h1>Giving with LIF</h1>
 <p>LIF exists to help the world's poorest people earn more for themselves and their families. Over the past five years, we've studied the field, found exceptional organizations, and built the systems to get money to them efficiently.</p>
@@ -85,15 +91,33 @@ button,input{font:inherit}
 #picks.split #cards .give,#picks.split .eachhint{display:none}
 #picks:not(.split) #splitbox{display:none}
 @media(max-width:640px){.mode{grid-template-columns:minmax(0,1fr)}}
+#cards{gap:10px}
+.org{padding:0;overflow:hidden}
+.orgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 14px 6px 6px}
+.orghead{flex:1 1 320px;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 8px;border-radius:10px;min-height:56px}
+.orghead:hover{background:var(--soft)}
+.orghead h3{font-size:18px}
+.orghead h3 small{font-size:14.5px;margin-top:3px}
+.chev{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--teal);transition:transform .2s}
+.chev svg{width:14px;height:14px}
+.orghead[aria-expanded=true] .chev{transform:rotate(90deg)}
+.org .give{margin:0;padding:0;border:0;flex:0 0 auto}
+.org .give .lab{display:none}
+.orgbody{padding:0 22px 18px 62px}
+.orgbody p{margin:0}
+.listtools{display:flex;justify-content:flex-end;margin:0 0 8px}
+.linkbtn{border:0;background:none;color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline}
+@media(max-width:640px){.orgbody{padding:0 16px 16px 16px}.org .give{flex:1 1 100%;padding:0 0 8px 46px}}
 </style>
 <section class="sec split" id="picks"><div class="wrap">
 <h2>Our staff picks</h2>
-<p class="lede">These seven organizations have shown they can raise incomes and change lives at low cost. They’re ready to reach many more people and can put new funding to work in 2027.</p>
+<p class="lede">These seven organizations have shown they can raise incomes and change lives at low cost. They’re ready to reach many more people and can put new funding to work in 2027. Click any organization to read more.</p>
 <fieldset class="mode"><legend>How would you like to give?</legend>
 <label class="mopt"><input type="radio" name="pm" value="split" checked><span><b>Support all seven</b>Our team will allocate your gift among our staff picks, based on needs and capacity.</span></label>
 <label class="mopt"><input type="radio" name="pm" value="each"><span><b>Choose for each organization</b>Enter an amount next to any organization below.</span></label>
 </fieldset>
 <div class="card" id="splitbox"></div>
+<div class="listtools"><button type="button" class="linkbtn" id="expandall" aria-pressed="false">Show all details</button></div>
 <div class="cards" id="cards"></div>
 </div></section>
 
@@ -167,7 +191,11 @@ const $=s=>document.querySelector(s);
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const giveRow=(id,label)=>`<div class="give" data-id="${id}"><span class="lab">${label}</span>${PRESETS.map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="false">${fmt(p)}</button>`).join("")}<label class="amt"><span>$</span><input inputmode="numeric" placeholder="Enter amount" aria-label="Amount for ${label.replace(/^Give to /,"")}"></label><button type="button" class="clear" hidden>Clear</button></div>`;
-$("#cards").innerHTML=ORGS.map(o=>`<article class="card" id="c-${o.id}"><h3>${o.name}<small>${o.tag}</small></h3><p>${o.html}</p>${giveRow(o.id,"Give to "+o.name.replace("Clinton Health Access Initiative","CHAI"))}</article>`).join("");
+const CHEV=`<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+$("#cards").innerHTML=ORGS.map(o=>`<article class="card org" id="c-${o.id}"><div class="orgrow"><button type="button" class="orghead" aria-expanded="false" aria-controls="d-${o.id}">${CHEV}<h3>${o.name}<small>${o.tag}</small></h3></button>${giveRow(o.id,"Give to "+o.name.replace("Clinton Health Access Initiative","CHAI"))}</div><div class="orgbody" id="d-${o.id}" hidden><p>${o.html}</p></div></article>`).join("");
+function toggleOrg(btn,open){const b=document.getElementById(btn.getAttribute("aria-controls"));const o=open===undefined?btn.getAttribute("aria-expanded")!=="true":open;btn.setAttribute("aria-expanded",String(o));b.hidden=!o;}
+function syncAll(){const hs=[...document.querySelectorAll(".orghead")];const all=hs.every(h=>h.getAttribute("aria-expanded")==="true");const ea=$("#expandall");ea.textContent=all?"Hide all details":"Show all details";ea.setAttribute("aria-pressed",String(all));}
+document.addEventListener("click",e=>{const h=e.target.closest(".orghead");if(h){toggleOrg(h);syncAll();return;}if(e.target.id==="expandall"){const open=e.target.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".orghead").forEach(h=>toggleOrg(h,open));syncAll();}});
 $("#lifcard").innerHTML=`<h3>One gift, put to work across our grantmaking<small>We’ll take it from here</small></h3>${giveRow("lif","Give through LIF")}`;
 $("#splitbox").innerHTML=`${giveRow("picks","Total amount")}`;
 const ORGIDS=ORGS.map(o=>o.id);
