@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giving with LIF</title>
+<meta name="description" content="Give with Livelihood Impact Fund: fund our staff picks, give through LIF, or build your giving with us.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d20);--soft:light-dark(#f1f6f6,#162a2e);--line:light-dark(#d6e3e4,#2a4246);--ink:light-dark(#18272b,#e7f0f0);--mute:light-dark(#4d6166,#a9bec1);--teal:light-dark(#1a6f78,#5fc2cb);--tealbg:light-dark(#1a6f78,#1d5d64);--gold:light-dark(#9a6510,#f0c46f);--goldbg:#e9a93a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(5vw,16px)}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--goldbg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Netlify Forms reads this hidden form at deploy time so it knows the fields. The visible form below posts to it. -->
+<form name="lif-gift" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="name"><input name="email"><input name="how"><input name="gifts"><input name="total"><input name="summary"><input name="bot-field">
+</form>
+
+<style>
+.hero{background:var(--tealbg);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(32px,5vw,48px);max-width:16ch}
+.hero p{max-width:62ch;color:#dcebec;margin:16px 0 0;font-size:17px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.way{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 18px;color:#fff;text-decoration:none;transition:background .2s}
+.way:hover{background:rgba(255,255,255,.18)}
+.way b{font-family:Lexend,sans-serif;font-weight:600;font-size:17px;display:block;margin-bottom:4px}
+.way span{font-size:14px;color:#dcebec;line-height:1.45;display:block}
+@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Giving with LIF</h1>
+<p>LIF exists to help the world's poorest people earn more for themselves and their families. Over the past five years, we've studied the field, found exceptional organizations, and built the systems to get money to them efficiently.</p>
+<p>A number of fellow funders have asked about giving with us or through us. We’d love that. The needs we’re working on are far larger than any one funder can meet, and we can do much more with partners. Here are three ways that we’d be excited to see you leverage what we’ve built.</p>
+<nav class="ways" aria-label="Ways to give">
+<a class="way" href="#picks"><b>Fund our staff picks</b><span>Seven organizations with proven results that can put new funding to work right away.</span></a>
+<a class="way" href="#lif"><b>Throw your lot in with LIF</b><span>The easiest route if your plate is full. We’ll put your gift to work across our grantmaking.</span></a>
+<a class="way" href="#help"><b>Build your giving with us</b><span>Our team would be happy to help you shape your strategy, set up a giving vehicle, and vet organizations.</span></a>
+</nav>
+<p style="margin:18px 0 0;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;max-width:none;font-style:italic">Think of this as a handshake. After you submit, we’ll follow up by email with everything you need, including how to give from your donor-advised fund.</p>
+</div></header>
+
+<style>
+.sec{padding:clamp(32px,5vw,56px) 0}
+.sec>.wrap>h2{font-size:clamp(26px,3.6vw,34px);color:var(--teal)}
+.lede{color:var(--mute);margin:10px 0 24px;max-width:62ch}
+.cards{display:grid;gap:16px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.card.on{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in oklab,var(--teal) 18%,transparent)}
+.card h3{font-size:19px}
+.card h3 small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:15px;color:var(--gold);margin-top:4px}
+.card p{margin:10px 0 0;color:var(--ink);font-size:15.5px}
+.give{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.give .lab{font-size:14px;font-weight:600;color:var(--mute);margin-right:4px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.amt{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:0 6px 0 14px;min-height:44px;background:var(--bg)}
+.amt span{color:var(--mute);font-weight:600}
+.amt input{border:0;background:none;color:var(--ink);width:160px;padding:8px 6px;font-size:16px;font-weight:600}
+.amt input:focus{outline:none}.amt:focus-within{border-color:var(--teal)}
+.clear{border:0;background:none;color:var(--mute);font-size:14px;cursor:pointer;min-height:44px;padding:0 8px;text-decoration:underline}
+.mode{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mode legend{font-family:Lexend,sans-serif;font-weight:600;font-size:17px;margin-bottom:10px;padding:0}
+.mopt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;background:var(--soft);transition:border-color .2s,box-shadow .2s}
+.mopt:hover{border-color:var(--teal)}
+.mopt:has(input:checked){border-color:var(--teal);background:var(--bg);box-shadow:0 0 0 3px color-mix(in oklab,var(--teal) 18%,transparent)}
+.mopt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+.mopt span{font-size:14.5px;color:var(--mute);line-height:1.45}
+.mopt b{display:block;font-family:Lexend,sans-serif;font-weight:600;font-size:16px;color:var(--ink);margin-bottom:2px}
+#splitbox{margin-bottom:24px}
+#splitbox .give{margin-top:0;padding-top:0;border-top:0}
+.card .splitnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+.eachhint{font-size:14.5px;color:var(--mute);margin:0 0 16px}
+#picks.split #cards .give,#picks.split .eachhint{display:none}
+#picks:not(.split) #splitbox{display:none}
+@media(max-width:640px){.mode{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec split" id="picks"><div class="wrap">
+<h2>Our staff picks</h2>
+<p class="lede">These seven organizations have shown they can raise incomes and change lives at low cost. They’re ready to reach many more people and can put new funding to work in 2027.</p>
+<fieldset class="mode"><legend>How would you like to give?</legend>
+<label class="mopt"><input type="radio" name="pm" value="split" checked><span><b>Support all seven</b>Our team will allocate your gift among our staff picks, based on needs and capacity.</span></label>
+<label class="mopt"><input type="radio" name="pm" value="each"><span><b>Choose for each organization</b>Enter an amount next to any organization below.</span></label>
+</fieldset>
+<div class="card" id="splitbox"></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="sec" id="lif" style="background:var(--soft)"><div class="wrap">
+<h2>Throw your lot in with LIF</h2>
+<p class="lede" style="margin-bottom:0">The simplest way to give. Your gift joins our own grantmaking budget and goes through the same careful process. Our team puts it where it’s needed most, and we’ll keep you posted on what it makes possible.</p>
+<div class="card" id="lifcard" style="margin-top:20px"></div>
+</div></section>
+
+<style>
+.help{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--goldbg);color:#1b1305;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.alt{background:none;border:1.5px solid var(--teal);color:var(--teal)}
+@media(max-width:640px){.help{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="help"><div class="wrap help">
+<div><h2 style="font-size:clamp(26px,3.6vw,34px);color:var(--teal)">Build your giving with us</h2>
+<p class="lede" style="margin-bottom:0">If logistics are holding you back, we're glad to help. We can be a sounding board as you shape a strategy, choose a giving vehicle, set up a grants process, vet an organization in Africa, or decide whether you need staff.</p></div>
+<div><a class="btn alt" href="mailto:partnerships@lifund.org?subject=Building%20my%20giving%20with%20LIF">Talk with our team</a>
+<p style="font-size:14px;color:var(--mute);margin:10px 0 0">Or email partnerships@lifund.org. We'd love to hear from you.</p></div>
+</div></section>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--tealbg);color:#fff;transform:translateY(110%);transition:transform .25s ease}
+.bar.show{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bar b{font-family:Lexend,sans-serif;font-size:22px;white-space:nowrap}
+.bar small{display:block;color:#cfe4e5;font-size:13px}
+body.hasbar{padding-bottom:84px}
+</style>
+<div class="bar" id="bar" role="region" aria-label="Your gift"><div class="wrap">
+<div><small id="barCount">1 gift selected</small><b id="barTotal">$0</b></div>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-size:13.5px;color:#cfe4e5">Just a first step. We’ll follow up by email.</span><button class="btn" id="go">Review and submit</button></div>
+</div></div>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(8,20,22,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:max(4vh,16px) 16px;overflow-y:auto}
+.dlg{background:var(--bg);color:var(--ink);border-radius:18px;width:min(560px,100%);padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg h2{font-size:24px;color:var(--teal)}
+.sum{list-style:none;padding:0;margin:16px 0;border-top:1px solid var(--line)}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum li b{white-space:nowrap}.sum li.tot{font-weight:600;font-size:17px}
+.f{display:grid;gap:6px;margin-top:14px}.f label,.f legend{font-size:14px;font-weight:600}
+.f input[type=text],.f input[type=email]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);font-size:16px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+.opt{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
+.opt input{width:18px;height:18px;accent-color:var(--teal)}
+.note{font-size:13.5px;color:var(--mute);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<div id="dlgRoot"></div>
+
+<script>
+{
+const ORGS=[
+{id:"rtv",name:"Raising The Village",tag:"A proven way out of extreme poverty, at a fraction of the cost",url:"https://raisingthevillage.org/",html:`<a href="https://raisingthevillage.org/">Raising The Village</a> (RTV) helps families in remote villages climb out of extreme poverty for good. Over two years, it works with every household in a village, providing farm supplies, training, and help with basic needs. A relentless focus on data lets RTV match the results of traditional graduation programs at a fraction of the cost. It reached 1 million new people in Uganda in 2026, and aims to reach more than 2 million across Uganda, Rwanda, Tanzania, and the DRC in 2027.`},
+{id:"gen",name:"Generation",tag:"Training built around real jobs",html:`<a href="https://www.generation.org/">Generation</a> partners with employers to identify which jobs need filling, then gives unemployed adults 6 to 14 weeks of hands-on training to fill them. Nine in ten learners arrive unemployed. Within six months of graduating, 80% have jobs, and three-quarters still earn a living wage years later. Generation tracks graduates’ income for up to five years; in Kenya, each dollar spent returns about $4 in added income. It has 162,000 graduates in 17 countries and aims for 500,000 by 2032.`},
+{id:"aceli",name:"Aceli Africa",tag:"A small incentive that unlocks big lending",html:`Agriculture is critical to Africa’s economy, yet small agricultural businesses struggle to get loans because banks see them as too risky. <a href="https://aceliafrica.org/">Aceli Africa</a> has proven that modest incentives can change that. Since 2020, it has mobilized about $400 million through more than 50 lenders in Kenya, Rwanda, Tanzania, Uganda, and Zambia, reaching some 2 million smallholder farmers and workers. Lenders have kept serving these clients after the incentives end, suggesting the model could work in other sectors too.`},
+{id:"mafisa",name:"Mafisa",tag:"Making cattle work, for communities and the climate",html:`The soil in western Zambia’s drylands is too poor for crops, so families make their living from cattle. <a href="https://mafisa.org/">Mafisa</a> brings animal health care, clean water, and fair market access to these hard-to-reach pastoralist farmers. In return, they rotate their herds through planned grazing areas, which restores the rangeland. Mafisa is testing whether carbon credits can cover its costs. An independent evaluation is underway, but its own data shows cattle deaths have halved and the price per animal has more than doubled.`},
+{id:"chancen",name:"Chancen International",tag:"Study now, pay later",html:`<a href="https://chancen.international/">Chancen International</a> helps low-income young people in Africa get an education with no upfront fees. Graduates pay back a share of their income once they’re earning above a set level. Chancen partners with schools, universities, and vocational programs whose courses lead to good jobs. Repayment has been very good, showing these students are less risky to finance than many assume. Because each graduate’s payments fund the next students, a donation can keep working for years.`},
+{id:"noora",name:"Noora Health",tag:"Turning family members into caregivers",html:`<a href="https://www.noorahealth.org/">Noora Health</a> trains the people already at a patient’s side to care for them at home, at low cost. Families learn skills like newborn care and recovery after surgery. Noora’s Care Companion Program has reached more than 65 million caregivers and patients in over 16,300 public health facilities in India, Bangladesh, Indonesia, and Nepal. Studies have found lower death and readmission rates. Next, Noora is opening hubs in Africa and the Middle East and helping governments run the program themselves.`},
+{id:"chai",name:"Clinton Health Access Initiative",tag:"Glasses that protect livelihoods",html:`About 800 million people need reading glasses but can’t get them, shutting them out of work that requires seeing up close. The <a href="https://www.clintonhealthaccess.org/">Clinton Health Access Initiative</a> (CHAI) trains government health workers to screen people and provide glasses, then helps governments run the program themselves. More than 1.3 million people in Nigeria have received glasses this way, and state governments now fund the program. In 2027 and 2028, CHAI aims to reach 7.5 million people in seven countries.`}
+];
+const PRESETS=[];
+const amt={};
+const $=s=>document.querySelector(s);
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const giveRow=(id,label)=>`<div class="give" data-id="${id}"><span class="lab">${label}</span>${PRESETS.map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="false">${fmt(p)}</button>`).join("")}<label class="amt"><span>$</span><input inputmode="numeric" placeholder="Enter amount" aria-label="Amount for ${label.replace(/^Give to /,"")}"></label><button type="button" class="clear" hidden>Clear</button></div>`;
+$("#cards").innerHTML=ORGS.map(o=>`<article class="card" id="c-${o.id}"><h3>${o.name}<small>${o.tag}</small></h3><p>${o.html}</p>${giveRow(o.id,"Give to "+o.name.replace("Clinton Health Access Initiative","CHAI"))}</article>`).join("");
+$("#lifcard").innerHTML=`<h3>One gift, put to work across our grantmaking<small>We’ll take it from here</small></h3>${giveRow("lif","Give through LIF")}`;
+$("#splitbox").innerHTML=`${giveRow("picks","Total amount")}`;
+const ORGIDS=ORGS.map(o=>o.id);
+let mode="split";
+const nameOf=id=>id==="lif"?"Give through LIF":id==="picks"?"All seven staff picks (allocated by our team)":ORGS.find(o=>o.id===id).name;
+const active=()=>Object.keys(amt).filter(k=>mode==="split"?!ORGIDS.includes(k):k!=="picks");
+function refresh(){
+  ORGIDS.forEach(id=>$("#c-"+id).classList.toggle("on",mode==="each"&&!!amt[id]));
+  const ids=active(),tot=ids.reduce((a,k)=>a+amt[k],0);
+  $("#bar").classList.toggle("show",tot>0);document.body.classList.toggle("hasbar",tot>0);
+  $("#barTotal").textContent=fmt(tot);
+  $("#barCount").textContent=ids.length+(ids.length===1?" gift selected":" gifts selected");
+}
+document.addEventListener("change",e=>{
+  if(e.target.name!=="pm")return;
+  mode=e.target.value;
+  $("#picks").classList.toggle("split",mode==="split");
+  refresh();
+});
+
+function set(id,v){
+  if(v>0)amt[id]=v;else delete amt[id];
+  const row=document.querySelector(`.give[data-id="${id}"]`);
+  row.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(+c.dataset.p===v)));
+  const inp=row.querySelector("input");if(PRESETS.includes(v)||!v)inp.value="";
+  row.querySelector(".clear").hidden=!v;
+  row.closest(".card").classList.toggle("on",!!v);
+  refresh();
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");
+  if(c){const id=c.closest(".give").dataset.id,p=+c.dataset.p;set(id,amt[id]===p?0:p);return;}
+  const cl=e.target.closest(".clear");
+  if(cl){set(cl.closest(".give").dataset.id,0);return;}
+});
+document.addEventListener("input",e=>{
+  const row=e.target.closest(".give");if(!row)return;
+  const v=parseInt(e.target.value.replace(/[^0-9]/g,""),10)||0;
+  e.target.value=v?v.toLocaleString("en-US"):"";
+  set(row.dataset.id,v);
+});
+
+function summary(){const ids=active();const tot=ids.reduce((a,k)=>a+amt[k],0);return{ids,tot};}
+function review(){
+  const {ids,tot}=summary();if(!tot)return;
+  $("#dlgRoot").innerHTML=`<div class="scrim" id="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <h2 id="dt">Review your gift</h2>
+  <ul class="sum">${ids.map(k=>`<li><span>${nameOf(k)}</span><b>${fmt(amt[k])}</b></li>`).join("")}<li class="tot"><span>Total</span><b>${fmt(tot)}</b></li></ul>
+  <form id="gf" novalidate>
+  <div class="f"><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" required></div>
+  <div class="f"><label for="em">Email</label><input type="email" id="em" autocomplete="email" required></div>
+  <fieldset><legend>How do you plan to give?</legend>
+  <label class="opt"><input type="radio" name="how" value="Donor-advised fund" checked> Through my donor-advised fund</label>
+  <label class="opt"><input type="radio" name="how" value="Wire or check"> Wire or check</label>
+  <label class="opt"><input type="radio" name="how" value="Not sure yet"> Not sure yet</label></fieldset>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" id="bf" tabindex="-1" autocomplete="off"></label></div>
+  <p class="note">This isn’t a payment. We’ll email you instructions to complete your gift, from your donor-advised fund or by wire or check.</p>
+  <p class="err" id="err" role="alert"></p>
+  <div class="row"><button class="btn" type="submit" id="send">Send my gift details</button><button class="btn alt" type="button" id="back">Back</button></div>
+  </form></div></div>`;
+  $("#nm").focus();
+}
+function list(ids){return `<ul class="sum">${ids.map(k=>`<li><span>${nameOf(k)}</span><b>${fmt(amt[k])}</b></li>`).join("")}</ul>`;}
+function done(name,email){
+  const {ids,tot}=summary();
+  $(".dlg").innerHTML=`<h2>Thank you, ${esc(name)}</h2><p>We’ve received your gift details for <b>${fmt(tot)}</b>, and sent a copy to <b>${esc(email)}</b>. Our team will follow up by email with everything you need to complete your gift.</p>${list(ids)}<div class="row"><button class="btn" type="button" id="close">Close</button></div><p class="note">Don’t see our email? Check your spam folder, or write to partnerships@lifund.org.</p>`;
+}
+function failed(name,how){
+  const {ids,tot}=summary();
+  const body=`Name: ${name}\nPlanned method: ${how}\n\n`+ids.map(k=>`${nameOf(k)}: ${fmt(amt[k])}`).join("\n")+`\nTotal: ${fmt(tot)}`;
+  const href="mailto:partnerships@lifund.org?subject="+encodeURIComponent("My gift through LIF")+"&body="+encodeURIComponent(body);
+  $(".dlg").innerHTML=`<h2>Sorry, that didn’t go through</h2><p>Something went wrong sending your details. Please email them to us instead.</p>${list(ids)}<div class="row"><a class="btn" href="${href}">Email these details to LIF</a><button class="btn alt" type="button" id="close">Close</button></div><p class="note">If the button doesn't open your email, send the details above to partnerships@lifund.org.</p>`;
+}
+$("#go").addEventListener("click",review);
+document.addEventListener("submit",async e=>{
+  if(e.target.id!=="gf")return;e.preventDefault();
+  const n=$("#nm").value.trim(),m=$("#em").value.trim();
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){$("#err").textContent="Please add your name and a valid email.";return;}
+  const how=document.querySelector('input[name=how]:checked').value;
+  const {ids,tot}=summary();
+  const gifts=ids.map(k=>({name:nameOf(k),amount:amt[k]}));
+  const data=new URLSearchParams({"form-name":"lif-gift",name:n,email:m,how,gifts:JSON.stringify(gifts),total:String(tot),
+    summary:gifts.map(g=>`${g.name}: ${fmt(g.amount)}`).join("; ")+` | Total: ${fmt(tot)}`,"bot-field":$("#bf").value});
+  const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";$("#err").textContent="";
+  try{
+    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()});
+    if(!r.ok)throw new Error(r.status);
+    done(n,m);
+  }catch(_){failed(n,how);}
+});
+document.addEventListener("click",e=>{
+  if(e.target.id==="back"||e.target.id==="close"||e.target.id==="scrim")$("#dlgRoot").innerHTML="";
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#dlgRoot").innerHTML="";});
+/* always open at the top; jump links scroll without changing the address */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(_){}
+if(location.hash){try{history.replaceState(null,"",location.pathname+location.search);}catch(_){}}
+window.scrollTo(0,0);
+window.addEventListener("load",()=>window.scrollTo(0,0));
+document.querySelectorAll('a.way[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}));
+}
+</script>
+</body>
+</html>
