@@ -74,6 +74,7 @@ export const handler = async (event) => {
       + p("Thank you for choosing to give with LIF. Here is what you told us:")
       + table(gifts, total)
       + p(`<b>How you plan to give:</b> ${esc(how)}`)
+      + (note ? p(`<b>Your note:</b> ${esc(note).replace(/\n/g,"<br>")}`) : "")
       + p("<b>This isn’t a payment, and nothing has been charged.</b> Someone from our team will follow up by email with everything you need to complete your gift, including how to give from your donor-advised fund or by wire or check.")
       + p(`If anything above should change, just reply to this email or write to <a href="mailto:${REPLY_TO}" style="color:#1a6f78">${REPLY_TO}</a>.`)
       + p("With gratitude,<br>The Livelihood Impact Fund team"));
@@ -82,6 +83,7 @@ export const handler = async (event) => {
       "Thank you for choosing to give with LIF. Here is what you told us:", "",
       ...gifts.map((g) => `${g.name}: ${usd(g.amount)}`), `Total: ${usd(total)}`, "",
       `How you plan to give: ${how}`, "",
+      ...(note ? [`Your note: ${note}`, ""] : []),
       "This isn't a payment, and nothing has been charged. Someone from our team will follow up by email with everything you need to complete your gift, including how to give from your donor-advised fund or by wire or check.", "",
       `If anything should change, just reply to this email or write to ${REPLY_TO}.`, "",
       "With gratitude,", "The Livelihood Impact Fund team",
@@ -94,7 +96,7 @@ export const handler = async (event) => {
     const html = layout(`New gift: ${esc(name || "Unknown")} · ${usd(total)}`,
       p(`<b>Name:</b> ${esc(name)}<br><b>Email:</b> <a href="mailto:${esc(email)}" style="color:#1a6f78">${esc(email)}</a><br><b>Planned method:</b> ${esc(how)}`)
       + (gifts.length ? table(gifts, total) : p("<i>No gift amounts were included.</i>"))
-      + (note ? p(`<b>Note:</b> ${esc(note)}`) : "")
+      + (note ? p(`<b>Note:</b> ${esc(note).replace(/\n/g,"<br>")}`) : "")
       + p(`Submitted ${esc(new Date(payload.created_at || Date.now()).toLocaleString("en-US", { timeZone: "America/New_York" }))} ET. ${isEmail(email) ? "The donor got a confirmation email." : "<b>No confirmation was sent: the donor's email looked invalid.</b>"} Reply to this email to write to them.`));
     const text = [
       `New gift through the LIF giving page`, "",
