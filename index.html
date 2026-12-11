@@ -48,7 +48,7 @@ button,input{font:inherit}
 <p>A number of fellow funders have asked about giving with us or through us. We’d love that. The needs we’re working on are far larger than any one funder can meet, and we can do much more with partners. Here are three ways that we’d be excited to see you leverage what we’ve built.</p>
 <nav class="ways" aria-label="Ways to give">
 <a class="way" href="#picks"><b>Fund our staff picks</b><span>Seven organizations with proven results that can put new funding to work right away.</span></a>
-<a class="way" href="#lif"><b>Throw your lot in with LIF</b><span>The easiest route if your plate is full. We’ll put your gift to work across our grantmaking.</span></a>
+<a class="way" href="#lif"><b>Throw your lot in with LIF</b><span>This is the simplest route. Send your donation directly to LIF, and our team will put the funds to work across our portfolio where they can do the most good.</span></a>
 <a class="way" href="#help"><b>Build your giving with us</b><span>Our team would be happy to help you shape your strategy, set up a giving vehicle, and vet organizations.</span></a>
 </nav>
 <p style="margin:18px 0 0;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 16px;max-width:none;font-style:italic">Think of this as a handshake. After you submit, we’ll follow up by email with everything you need, including how to give from your donor-advised fund.</p>
@@ -87,7 +87,13 @@ button,input{font:inherit}
 .card .splitnote{font-size:14px;color:var(--mute);margin:12px 0 0}
 .eachhint{font-size:14.5px;color:var(--mute);margin:0 0 16px}
 #picks.split #cards .give,#picks.split .eachhint{display:none}
-#picks:not(.split) #splitbox{display:none}
+#picks.split #alloc{display:none}
+.alloc{margin:-8px 0 18px;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;color:var(--mute)}
+.alloc.ok{color:var(--teal)}
+.alloc.over,.alloc.flag{color:#b03a2e;background:color-mix(in oklab,#b03a2e 10%,var(--bg))}
+.amt.pctbox{padding:0 14px 0 6px}
+.amt.pctbox input{width:56px;text-align:right}
+.org .give .amt:first-of-type input{width:120px}
 @media(max-width:640px){.mode{grid-template-columns:minmax(0,1fr)}}
 #cards{gap:10px}
 .org{padding:0;overflow:hidden}
@@ -112,16 +118,17 @@ button,input{font:inherit}
 <p class="lede">These seven organizations have shown they can raise incomes and change lives at low cost. They’re ready to reach many more people and can put new funding to work in 2027. Click any organization to read more.</p>
 <fieldset class="mode"><legend>How would you like to give?</legend>
 <label class="mopt"><input type="radio" name="pm" value="split" checked><span><b>Support all seven</b>Our team will allocate your gift among our staff picks, based on needs and capacity.</span></label>
-<label class="mopt"><input type="radio" name="pm" value="each"><span><b>Choose for each organization</b>Enter an amount next to any organization below.</span></label>
+<label class="mopt"><input type="radio" name="pm" value="each"><span><b>Choose how to split it</b>Enter your total, then divide it among the organizations below.</span></label>
 </fieldset>
 <div class="card" id="splitbox"></div>
+<p class="alloc" id="alloc" aria-live="polite"></p>
 <div class="listtools"><button type="button" class="linkbtn" id="expandall" aria-pressed="false">Show all details</button></div>
 <div class="cards" id="cards"></div>
 </div></section>
 
 <section class="sec" id="lif" style="background:var(--soft)"><div class="wrap">
 <h2>Throw your lot in with LIF</h2>
-<p class="lede" style="margin-bottom:0">The simplest way to give. Your gift joins our own grantmaking budget and goes through the same careful process. Our team puts it where it’s needed most, and we’ll keep you posted on what it makes possible.</p>
+<p class="lede" style="margin-bottom:0">This is the simplest route. Send your donation directly to LIF, and our team will put the funds to work across our portfolio where they can do the most good.</p>
 <div class="card" id="lifcard" style="margin-top:20px"></div>
 </div></section>
 
@@ -189,20 +196,39 @@ const $=s=>document.querySelector(s);
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const giveRow=(id,label)=>`<div class="give" data-id="${id}"><span class="lab">${label}</span>${PRESETS.map(p=>`<button type="button" class="chip" data-p="${p}" aria-pressed="false">${fmt(p)}</button>`).join("")}<label class="amt"><span>$</span><input inputmode="numeric" placeholder="Enter amount" aria-label="Amount for ${label.replace(/^Give to /,"")}"></label><button type="button" class="clear" hidden>Clear</button></div>`;
+const allocRow=(id,label)=>`<div class="give" data-id="${id}"><span class="lab">${label}</span><label class="amt"><span>$</span><input data-k="usd" inputmode="numeric" placeholder="Amount" aria-label="Dollar amount for ${label}"></label><label class="amt pctbox"><input data-k="pct" inputmode="decimal" placeholder="0" aria-label="Percent of total for ${label}"><span>%</span></label><button type="button" class="clear" hidden>Clear</button></div>`;
+const pct={},kind={};
 const CHEV=`<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
-$("#cards").innerHTML=ORGS.map(o=>`<article class="card org" id="c-${o.id}"><div class="orgrow"><button type="button" class="orghead" aria-expanded="false" aria-controls="d-${o.id}">${CHEV}<h3>${o.name}<small>${o.tag}</small></h3></button>${giveRow(o.id,"Give to "+o.name.replace("Clinton Health Access Initiative","CHAI"))}</div><div class="orgbody" id="d-${o.id}" hidden><p>${o.html}</p></div></article>`).join("");
+$("#cards").innerHTML=ORGS.map(o=>`<article class="card org" id="c-${o.id}"><div class="orgrow"><button type="button" class="orghead" aria-expanded="false" aria-controls="d-${o.id}">${CHEV}<h3>${o.name}<small>${o.tag}</small></h3></button>${allocRow(o.id,o.name.replace("Clinton Health Access Initiative","CHAI"))}</div><div class="orgbody" id="d-${o.id}" hidden><p>${o.html}</p></div></article>`).join("");
 function toggleOrg(btn,open){const b=document.getElementById(btn.getAttribute("aria-controls"));const o=open===undefined?btn.getAttribute("aria-expanded")!=="true":open;btn.setAttribute("aria-expanded",String(o));b.hidden=!o;}
 function syncAll(){const hs=[...document.querySelectorAll(".orghead")];const all=hs.every(h=>h.getAttribute("aria-expanded")==="true");const ea=$("#expandall");ea.textContent=all?"Hide all details":"Show all details";ea.setAttribute("aria-pressed",String(all));}
 document.addEventListener("click",e=>{const h=e.target.closest(".orghead");if(h){toggleOrg(h);syncAll();return;}if(e.target.id==="expandall"){const open=e.target.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".orghead").forEach(h=>toggleOrg(h,open));syncAll();}});
 $("#lifcard").innerHTML=`<h3>One gift, put to work across our grantmaking<small>We’ll take it from here</small></h3>${giveRow("lif","Give through LIF")}`;
-$("#splitbox").innerHTML=`${giveRow("picks","Total amount")}`;
+$("#splitbox").innerHTML=`${giveRow("picks","Your total gift")}`;
 const ORGIDS=ORGS.map(o=>o.id);
 let mode="split";
 const nameOf=id=>id==="lif"?"Give through LIF":id==="picks"?"All seven staff picks (allocated by our team)":ORGS.find(o=>o.id===id).name;
-const active=()=>Object.keys(amt).filter(k=>mode==="split"?!ORGIDS.includes(k):k!=="picks");
+const active=()=>mode==="split"?Object.keys(amt).filter(k=>!ORGIDS.includes(k)):ORGIDS.filter(k=>amt[k]>0).concat(amt.lif?["lif"]:[]);
+const total=()=>amt.picks||0;
+const allocated=()=>ORGIDS.reduce((a,k)=>a+(amt[k]||0),0);
+const r1=x=>Math.round(x*10)/10;
+function syncOrg(id,skip){
+  const row=document.querySelector(`.give[data-id="${id}"]`),u=row.querySelector('[data-k="usd"]'),q=row.querySelector('[data-k="pct"]');
+  if(u!==skip)u.value=amt[id]?amt[id].toLocaleString("en-US"):"";
+  if(q!==skip)q.value=kind[id]==="pct"?(pct[id]?String(pct[id]):""):(amt[id]&&total()?String(r1(amt[id]/total()*100)):"");
+  row.querySelector(".clear").hidden=!(amt[id]||pct[id]);
+  $("#c-"+id).classList.toggle("on",!!amt[id]);
+}
+function recalc(skip){ORGIDS.forEach(id=>{if(kind[id]==="pct"){const v=Math.round(total()*(pct[id]||0)/100);if(v>0)amt[id]=v;else delete amt[id];}syncOrg(id,skip);});}
 function refresh(){
   ORGIDS.forEach(id=>$("#c-"+id).classList.toggle("on",mode==="each"&&!!amt[id]));
-  const ids=active(),tot=ids.reduce((a,k)=>a+amt[k],0);
+  const ids=active(),tot=mode==="split"?ids.reduce((a,k)=>a+amt[k],0):(total()||allocated())+(amt.lif||0);
+  const T=total(),A=allocated(),el=$("#alloc");el.classList.remove("ok","over","flag");
+  if(!T&&!A)el.textContent="Enter your total above, then divide it among the organizations by dollar amount or percentage.";
+  else if(!T){el.textContent=`You’ve allocated ${fmt(A)}. Enter your total above so we can check it adds up.`;}
+  else if(A===T){el.textContent=`Allocated ${fmt(A)} of ${fmt(T)}. All set.`;el.classList.add("ok");}
+  else if(A<T)el.textContent=`Allocated ${fmt(A)} of ${fmt(T)}: ${fmt(T-A)} left to allocate.`;
+  else{el.textContent=`Allocated ${fmt(A)} of ${fmt(T)}: ${fmt(A-T)} over your total.`;el.classList.add("over");}
   $("#bar").classList.toggle("show",tot>0);document.body.classList.toggle("hasbar",tot>0);
   $("#barTotal").textContent=fmt(tot);
   $("#barCount").textContent=ids.length+(ids.length===1?" gift selected":" gifts selected");
@@ -227,17 +253,30 @@ document.addEventListener("click",e=>{
   const c=e.target.closest(".chip");
   if(c){const id=c.closest(".give").dataset.id,p=+c.dataset.p;set(id,amt[id]===p?0:p);return;}
   const cl=e.target.closest(".clear");
-  if(cl){set(cl.closest(".give").dataset.id,0);return;}
+  if(cl){const id=cl.closest(".give").dataset.id;if(ORGIDS.includes(id)){delete amt[id];delete pct[id];delete kind[id];syncOrg(id);refresh();}else set(id,0);return;}
 });
 document.addEventListener("input",e=>{
   const row=e.target.closest(".give");if(!row)return;
+  const k=e.target.dataset.k,id=row.dataset.id;
+  if(k==="pct"){let t=e.target.value.replace(/[^0-9.]/g,"").replace(/(\..*)\./g,"$1");let q=parseFloat(t)||0;if(q>100){q=100;t="100";}e.target.value=t;kind[id]="pct";if(q>0)pct[id]=q;else delete pct[id];recalc(e.target);refresh();return;}
+  if(k==="usd"){const v=parseInt(e.target.value.replace(/[^0-9]/g,""),10)||0;e.target.value=v?v.toLocaleString("en-US"):"";kind[id]="usd";delete pct[id];if(v>0)amt[id]=v;else delete amt[id];syncOrg(id,e.target);refresh();return;}
   const v=parseInt(e.target.value.replace(/[^0-9]/g,""),10)||0;
   e.target.value=v?v.toLocaleString("en-US"):"";
   set(row.dataset.id,v);
+  if(row.dataset.id==="picks")recalc();refresh();
 });
 
 function summary(){const ids=active();const tot=ids.reduce((a,k)=>a+amt[k],0);return{ids,tot};}
+function fixRounding(){
+  const T=total(),ids=ORGIDS.filter(k=>amt[k]>0);
+  if(!T||!ids.length||!ids.every(k=>kind[k]==="pct"))return;
+  const ps=ids.reduce((a,k)=>a+(pct[k]||0),0);if(Math.abs(ps-100)>0.05)return;
+  const d=T-allocated();if(d&&Math.abs(d)<=ids.length){const big=ids.reduce((a,b)=>amt[a]>=amt[b]?a:b);amt[big]+=d;}
+}
 function review(){
+  if(mode==="each"){fixRounding();refresh();const T=total(),A=allocated();
+    if(A&&A!==T){const el=$("#alloc");el.classList.add("flag");if(!T)el.textContent="Please enter your total gift above.";else if(A<T)el.textContent=`Your allocations add up to ${fmt(A)}, but your total is ${fmt(T)}. Please allocate the remaining ${fmt(T-A)}, or change your total.`;else el.textContent=`Your allocations add up to ${fmt(A)}, which is ${fmt(A-T)} more than your total of ${fmt(T)}. Please adjust them.`;el.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    if(T&&!A){const el=$("#alloc");el.classList.add("flag");el.textContent=`Please divide your ${fmt(T)} among the organizations below, or choose “Support all seven.”`;el.scrollIntoView({behavior:"smooth",block:"center"});return;}}
   const {ids,tot}=summary();if(!tot)return;
   $("#dlgRoot").innerHTML=`<div class="scrim" id="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
   <h2 id="dt">Review your gift</h2>
