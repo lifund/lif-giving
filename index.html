@@ -24,7 +24,7 @@ button,input{font:inherit}
 
 <!-- Netlify Forms reads this hidden form at deploy time so it knows the fields. The visible form below posts to it. -->
 <form name="lif-gift" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input name="name"><input name="email"><input name="how"><input name="gifts"><input name="total"><input name="summary"><input name="bot-field">
+<input name="name"><input name="email"><input name="how"><input name="gifts"><input name="total"><input name="summary"><textarea name="note"></textarea><input name="bot-field">
 </form>
 
 <style>
@@ -143,8 +143,8 @@ button,input{font:inherit}
 <section class="sec" id="help"><div class="wrap help">
 <div><h2 style="font-size:clamp(26px,3.6vw,34px);color:var(--teal)">Build your giving with us</h2>
 <p class="lede" style="margin-bottom:0">If logistics are holding you back, we're glad to help. We can be a sounding board as you shape a strategy, choose a giving vehicle, set up a grants process, vet an organization in Africa, or decide whether you need staff.</p></div>
-<div><a class="btn alt" href="mailto:partnerships@lifund.org?subject=Building%20my%20giving%20with%20LIF">Talk with our team</a>
-<p style="font-size:14px;color:var(--mute);margin:10px 0 0">Or email partnerships@lifund.org. We'd love to hear from you.</p></div>
+<div class="talk"><p style="margin:0;font-size:16px"><b>Want to talk with someone now?</b> Feel free to call or text Jeremy Hockenstein at <a href="tel:+16174924180">617-492-4180</a>, or email <a href="mailto:partnerships@lifund.org?subject=Building%20my%20giving%20with%20LIF">partnerships@lifund.org</a>.</p>
+<p style="font-size:14px;color:var(--mute);margin:10px 0 0">We'd love to hear from you.</p></div>
 </div></section>
 
 <style>
@@ -168,6 +168,8 @@ body.hasbar{padding-bottom:84px}
 .sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum li b{white-space:nowrap}.sum li.tot{font-weight:600;font-size:17px}
 .f{display:grid;gap:6px;margin-top:14px}.f label,.f legend{font-size:14px;font-weight:600}
+.f textarea{min-height:88px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.f label small{font-weight:400;color:var(--mute)}
 .f input[type=text],.f input[type=email]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);font-size:16px}
 fieldset{border:0;padding:0;margin:14px 0 0}
 .opt{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}
@@ -288,6 +290,7 @@ function review(){
   <label class="opt"><input type="radio" name="how" value="Donor-advised fund" checked> Through my donor-advised fund</label>
   <label class="opt"><input type="radio" name="how" value="Wire or check"> Wire or check</label>
   <label class="opt"><input type="radio" name="how" value="Not sure yet"> Not sure yet</label></fieldset>
+  <div class="f"><label for="nt">If you have any questions, ideas or information to share, feel free to add them here <small>(optional)</small></label><textarea id="nt" rows="3" maxlength="2000"></textarea></div>
   <div class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" id="bf" tabindex="-1" autocomplete="off"></label></div>
   <p class="note">This isn’t a payment. We’ll email you instructions to complete your gift, from your donor-advised fund or by wire or check.</p>
   <p class="err" id="err" role="alert"></p>
@@ -300,9 +303,9 @@ function done(name,email){
   const {ids,tot}=summary();
   $(".dlg").innerHTML=`<h2>Thank you, ${esc(name)}</h2><p>We’ve received your gift details for <b>${fmt(tot)}</b>, and sent a copy to <b>${esc(email)}</b>. Our team will follow up by email with everything you need to complete your gift.</p>${list(ids)}<div class="row"><button class="btn" type="button" id="close">Close</button></div><p class="note">Don’t see our email? Check your spam folder, or write to partnerships@lifund.org.</p>`;
 }
-function failed(name,how){
+function failed(name,how,note){
   const {ids,tot}=summary();
-  const body=`Name: ${name}\nPlanned method: ${how}\n\n`+ids.map(k=>`${nameOf(k)}: ${fmt(amt[k])}`).join("\n")+`\nTotal: ${fmt(tot)}`;
+  const body=`Name: ${name}\nPlanned method: ${how}\n\n`+ids.map(k=>`${nameOf(k)}: ${fmt(amt[k])}`).join("\n")+`\nTotal: ${fmt(tot)}`+(note?`\n\nNote: ${note}`:"");
   const href="mailto:partnerships@lifund.org?subject="+encodeURIComponent("My gift through LIF")+"&body="+encodeURIComponent(body);
   $(".dlg").innerHTML=`<h2>Sorry, that didn’t go through</h2><p>Something went wrong sending your details. Please email them to us instead.</p>${list(ids)}<div class="row"><a class="btn" href="${href}">Email these details to LIF</a><button class="btn alt" type="button" id="close">Close</button></div><p class="note">If the button doesn't open your email, send the details above to partnerships@lifund.org.</p>`;
 }
@@ -312,16 +315,17 @@ document.addEventListener("submit",async e=>{
   const n=$("#nm").value.trim(),m=$("#em").value.trim();
   if(!n||!/^\S+@\S+\.\S+$/.test(m)){$("#err").textContent="Please add your name and a valid email.";return;}
   const how=document.querySelector('input[name=how]:checked').value;
+  const note=$("#nt").value.trim();
   const {ids,tot}=summary();
   const gifts=ids.map(k=>({name:nameOf(k),amount:amt[k]}));
   const data=new URLSearchParams({"form-name":"lif-gift",name:n,email:m,how,gifts:JSON.stringify(gifts),total:String(tot),
-    summary:gifts.map(g=>`${g.name}: ${fmt(g.amount)}`).join("; ")+` | Total: ${fmt(tot)}`,"bot-field":$("#bf").value});
+    summary:gifts.map(g=>`${g.name}: ${fmt(g.amount)}`).join("; ")+` | Total: ${fmt(tot)}`,note,"bot-field":$("#bf").value});
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";$("#err").textContent="";
   try{
     const r=await fetch(location.pathname||"/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:data.toString()});
     if(!r.ok)throw new Error(r.status);
     done(n,m);
-  }catch(_){failed(n,how);}
+  }catch(_){failed(n,how,note);}
 });
 document.addEventListener("click",e=>{
   if(e.target.id==="back"||e.target.id==="close"||e.target.id==="scrim")$("#dlgRoot").innerHTML="";
